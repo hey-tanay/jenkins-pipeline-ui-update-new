@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Vedant · Computer Classes in Pune</title>
+<style>
+:root{--saffron:#ffb703;--indigo:#1d1b4c;--chili:#e63946;--mint:#2ec4b6;--paper:#fffdf6;--ink:#1d1b4c;
+ --sans:"Arial Black","Segoe UI Black",ui-sans-serif,system-ui,sans-serif;--body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--chili);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.box{border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);background:#fff}
+
+/* hero */
+.hero{background:var(--saffron);border-bottom:3px solid var(--ink);padding-bottom:72px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0 48px;gap:12px}
+.logo{font-family:var(--sans);font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.logo span{background:var(--ink);color:var(--saffron);padding:2px 8px;border-radius:6px;margin-left:6px;font-size:14px}
+.btn{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:4px 4px 0 var(--chili)}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.heroGrid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+h1{font-family:var(--sans);font-size:clamp(40px,6.4vw,72px);line-height:1;letter-spacing:-.04em;margin:0 0 18px}
+.mr{font-size:clamp(20px,3vw,28px);font-weight:700;margin:0 0 14px}
+.lede{font-size:18px;max-width:46ch;margin:0 0 26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+
+/* compiler */
+.ed{overflow:hidden;transform:rotate(1.4deg)}
+.edBar{background:var(--ink);color:#fff;padding:8px 14px;font:13px var(--mono);display:flex;justify-content:space-between}
+.ed pre{margin:0;padding:16px;font:14px/1.6 var(--mono);background:#fff;white-space:pre-wrap}
+.ed .k{color:var(--chili)} .ed .s{color:#0a7c72}
+.ed label{display:block;padding:0 16px;font-size:13px;font-weight:700}
+.ed input{margin:6px 16px 12px;width:calc(100% - 32px);font:15px var(--mono);padding:8px 10px;border:2px solid var(--ink);border-radius:8px}
+.ed .row{display:flex;gap:10px;padding:0 16px 14px;align-items:center}
+.ed .btn{padding:6px 16px;box-shadow:3px 3px 0 var(--chili);font-size:14px}
+.out{margin:0 16px 16px;padding:12px;background:var(--indigo);color:var(--saffron);font:14px var(--mono);border-radius:8px;min-height:46px}
+
+/* sections */
+section.s{padding:72px 0}
+h2{font-family:var(--sans);font-size:clamp(28px,4.2vw,44px);letter-spacing:-.03em;line-height:1.05;margin:0 0 10px}
+.sub{color:#4a4878;margin:0 0 36px;max-width:58ch}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px}
+.course{padding:20px;text-align:left;font:inherit;cursor:pointer;color:inherit;width:100%}
+.course:nth-child(odd){transform:rotate(-1deg)} .course:nth-child(even){transform:rotate(1deg)}
+.course:hover,.course[aria-expanded=true]{transform:rotate(0) translateY(-3px)}
+.course h3{font-family:var(--sans);font-size:20px;margin:10px 0 6px;letter-spacing:-.02em}
+.chip{display:inline-block;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;border:2px solid var(--ink)}
+.course ul{margin:12px 0 0;padding-left:18px;display:none;font-size:15px}
+.course[aria-expanded=true] ul{display:block}
+.course small{display:block;margin-top:12px;color:#4a4878}
+.c1{background:#ffe3a3}.c2{background:#bff0ea}.c3{background:#ffd0d4}.c4{background:#d9d7ff}.c5{background:#e5f5b8}.c6{background:#ffe3a3}
+
+.path{background:var(--indigo);color:#fff;border-block:3px solid var(--ink)}
+.path .sub{color:#c9c7f2}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{background:var(--paper);color:var(--ink);border:3px solid var(--saffron);border-radius:14px;padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:16px;width:34px;height:34px;border-radius:50%;background:var(--saffron);border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--sans)}
+.step h3{margin:10px 0 4px;font-size:18px}.step p{margin:0;font-size:15px}
+
+form{padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+form label{font-weight:700;font-size:14px;display:grid;gap:6px}
+form input,form select{font:inherit;padding:10px;border:2px solid var(--ink);border-radius:8px;background:#fff}
+form .full{grid-column:1/-1}
+#thanks{display:none;padding:14px;background:var(--mint);border:3px solid var(--ink);border-radius:10px;font-weight:700}
+footer{background:var(--saffron);border-top:3px solid var(--ink);padding:28px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:820px){.heroGrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.steps .step{margin-top:12px}form{grid-template-columns:1fr}.ed{transform:none}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <nav><a class="logo" href="#">IT Vedant<span>Pune</span></a><a class="btn alt" href="#enquire">Book a free demo</a></nav>
+  <div class="heroGrid">
+   <div>
+    <p class="mr" lang="mr">कोड शिका, करिअर घडवा.</p>
+    <h1>Learn to code in Pune. Build real things.</h1>
+    <p class="lede">Hands-on computer classes where you write code from day one, ship projects you can show in interviews, and practise with mentors who have been there.</p>
+    <div class="cta"><a class="btn" href="#courses">See courses</a><a class="btn alt" href="#enquire">Talk to a counsellor</a></div>
+   </div>
+   <div class="box ed" aria-label="Try the IT Vedant compiler">
+    <div class="edBar"><span>Welcome.java</span><span>try it</span></div>
+    <pre><span class="k">public class</span> Welcome {
+  <span class="k">public static void</span> main(String[] a) {
+    System.out.println(<span class="s">"Namaskar, " + name</span>);
+  }
+}</pre>
+    <label for="nm">Your name</label>
+    <input id="nm" placeholder="e.g. Aarav" maxlength="30" autocomplete="off">
+    <div class="row"><button class="btn" id="run" type="button">Run</button><span style="font-size:13px">Your first program. No install needed.</span></div>
+    <div class="out" id="out" aria-live="polite">&gt; waiting for you to press Run…</div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="s" id="courses">
+ <div class="wrap">
+  <h2>Pick your track</h2>
+  <p class="sub">Tap a course to peek at what you will learn. Topics shown are a sample outline, so confirm the exact syllabus with the institute.</p>
+  <div class="courses" id="cl"></div>
+ </div>
+</section>
+
+<section class="s path">
+ <div class="wrap">
+  <h2>From zero to interview-ready</h2>
+  <p class="sub">A simple path every batch follows.</p>
+  <div class="steps">
+   <div class="step"><h3>Learn the basics</h3><p>Concepts explained in plain language, then practised in the lab the same day.</p></div>
+   <div class="step"><h3>Build projects</h3><p>Create apps and push them to GitHub so your work is visible.</p></div>
+   <div class="step"><h3>Practise interviews</h3><p>Mock rounds, resume reviews and coding questions with feedback.</p></div>
+   <div class="step"><h3>Apply with confidence</h3><p>Go to interviews with a portfolio, not just a certificate.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="enquire">
+ <div class="wrap">
+  <h2>Chai pe charcha?</h2>
+  <p class="sub">Tell us what you want to learn and a counsellor can get back to you.</p>
+  <form class="box" id="f">
+   <label>Your name<input required name="n" autocomplete="name"></label>
+   <label>Phone number<input required name="p" inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{10,14}"></label>
+   <label>Course<select name="c" id="cs"></select></label>
+   <label>Preferred batch<select name="b"><option>Weekday</option><option>Weekend</option><option>Not sure yet</option></select></label>
+   <div class="full"><button class="btn" type="submit">Request a call back</button></div>
+   <div class="full" id="thanks" role="status"></div>
+  </form>
+ </div>
+</section>
+
+<footer><div class="wrap"><strong>IT Vedant · Pune</strong><span>Add your branch address, phone and email here.</span><span>Deployed with Jenkins, Docker and Kubernetes</span></div></footer>
+
+<script>
+const C=[
+ ["Full Stack Java","Most popular","c1",["Core Java and OOP","Spring Boot and REST APIs","SQL and databases","React basics","Capstone project"]],
+ ["Python and Data Science","Data","c2",["Python fundamentals","Pandas and NumPy","Data visualisation","Machine learning intro","Case studies"]],
+ ["DevOps and Cloud","Ops","c3",["Linux and Git","Jenkins CI/CD","Docker and Kubernetes","AWS basics","Pipeline project"]],
+ ["Web Development","Beginner friendly","c4",["HTML, CSS, JavaScript","Responsive design","React","Hosting your site","Portfolio website"]],
+ ["Software Testing","QA","c5",["Manual testing","Test cases and bug reports","Selenium automation","API testing","Real project testing"]],
+ ["Digital Skills Foundation","Start here","c6",["Computer basics","Typing and office tools","Internet safety","Intro to coding","Choosing your track"]]
+];
+const cl=document.getElementById("cl"),cs=document.getElementById("cs");
+C.forEach(c=>{
+ const b=document.createElement("button");b.type="button";b.className="box course "+c[2];b.setAttribute("aria-expanded","false");
+ b.innerHTML='<span class="chip">'+c[1]+'</span><h3>'+c[0]+'</h3><ul>'+c[3].map(t=>"<li>"+t+"</li>").join("")+'</ul><small>Tap to see topics</small>';
+ b.onclick=()=>{const o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",!o);b.querySelector("small").textContent=o?"Tap to see topics":"Tap to close"};
+ cl.appendChild(b);cs.add(new Option(c[0]));
+});
+const out=document.getElementById("out"),nm=document.getElementById("nm");
+function run(){
+ const n=nm.value.trim();out.textContent="> compiling…";
+ setTimeout(()=>{out.textContent=n?"> Namaskar, "+n.replace(/[<>]/g,"")+"! Welcome to IT Vedant, Pune.":"> Please type your name first."},450);
+}
+document.getElementById("run").onclick=run;nm.onkeydown=e=>{if(e.key==="Enter")run()};
+document.getElementById("f").onsubmit=e=>{
+ e.preventDefault();const t=document.getElementById("thanks");
+ t.style.display="block";t.textContent="Thanks, "+e.target.n.value.replace(/[<>]/g,"")+"! This demo form does not send data yet. Connect it to your backend or email before going live.";
+};
+</script>
+</body>
+</html>
